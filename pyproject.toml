@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shadow-access-hunter"
+version = "0.1.0"
+description = "Microsoft Entra ID identity-risk review: dormant, over-privileged and risky accounts"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Edwin Acquah" }]
+dependencies = []  # standard library only
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+shadowhunter = "shadowhunter.cli:main"
+
+[tool.setuptools]
+packages = ["shadowhunter"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
